@@ -1,0 +1,23 @@
+name: Deploy verified commit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, vault-deploy]
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify CI success for commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run list --workflow ci.yml --commit "$GITHUB_SHA" --status success --json databaseId --jq 'length' | grep -E '^[1-9][0-9]*$'
+      - run: bash deploy/deploy.sh
+        env:
+          APP_HOST: ${{ vars.APP_HOST }}
+          WEB_HOST: ${{ vars.WEB_HOST }}
+          APP_PRIVATE_IP: ${{ vars.APP_PRIVATE_IP }}

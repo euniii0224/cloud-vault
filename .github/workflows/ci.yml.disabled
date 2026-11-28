@@ -1,0 +1,29 @@
+name: CI and security
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r app/requirements.txt pytest
+      - run: PYTHONPATH=app pytest -q
+      - name: Gitleaks
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.3 git /repo --redact
+      - run: docker build -t vault-app:ci app && docker build -t vault-web:ci web
+      - uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: vault-app:ci
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+      - uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: vault-web:ci
+          severity: HIGH,CRITICAL
+          exit-code: '1'

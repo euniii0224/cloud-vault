@@ -1,0 +1,15 @@
+services:
+  app:
+    build: ./app
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/local.db}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+    volumes:
+      - storage:/data
+  web:
+    build: ./web
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: [app]
+volumes:
+  storage:
