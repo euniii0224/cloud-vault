@@ -1,6 +1,6 @@
 limit_req_zone $binary_remote_addr zone=auth:10m rate=5r/s;
 server {
- listen 80;
+ listen 8080;
  root /usr/share/nginx/html;
  client_max_body_size 25m;
  add_header X-Content-Type-Options nosniff always;

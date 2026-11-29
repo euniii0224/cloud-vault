@@ -28,8 +28,27 @@ services:
 
   web:
     build: ./web
-    ports: ["127.0.0.1:8080:80"]
-    depends_on: [app]
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    depends_on:
+      - app
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+
+    mem_limit: 256m
+    cpus: 1.0
+    pids_limit: 64
 
 volumes:
   storage:
