@@ -59,17 +59,32 @@ def test_path_traversal(tmp_path):
         '/tmp/traversal.txt',
         '..'
     ):
+        boundary = 'SecurityTestBoundary'
+
+        body = (
+            f'--{boundary}\r\n'
+            f'Content-Disposition: form-data; '
+            f'name="file"; filename="{filename}"\r\n'
+            f'Content-Type: application/octet-stream\r\n'
+            f'\r\n'
+            f'test\r\n'
+            f'--{boundary}--\r\n'
+        ).encode('utf-8')
+
         response = client.post(
             '/api/files',
-            data={
-                'file': (io.BytesIO(b'test'), filename)
-            },
+            data=body,
+            content_type=f'multipart/form-data; boundary={boundary}',
             headers=token()
         )
 
-        assert response.status_code == 400
-        assert response.json['error'] == 'Invalid filename'
+        assert response.status_code == 400, (
+            f'filename={filename!r}, '
+            f'status={response.status_code}, '
+            f'response={response.get_data(as_text=True)}'
+        )
 
+        assert response.json['error'] == 'Invalid filename'
     assert client.get('/api/files').json == []
     assert list((tmp_path / 'files').iterdir()) == []
     assert not (tmp_path / 'traversal.txt').exists()
