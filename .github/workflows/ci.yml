@@ -16,7 +16,7 @@ jobs:
       - run: PYTHONPATH=app pytest -q
       - name: Gitleaks
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.3 git /repo --redact
-      - run: docker build -t vault-app:ci app && docker build -t vault-web:ci web
+      - run: docker build --pull -t vault-app:ci app && docker build --pull -t vault-web:ci web
       - uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: vault-app:ci
