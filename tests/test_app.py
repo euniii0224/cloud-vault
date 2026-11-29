@@ -20,3 +20,105 @@ def test_file_isolation(tmp_path):
     assert b.get('/api/files').json==[]
     assert a.delete(path,headers=token(a)).status_code==200
     assert a.get(path).status_code==404
+
+def test_path_traversal(tmp_path):
+    app = create_app(dict(
+        TESTING=True,
+        SECRET_KEY='test-only',
+        DATABASE_URL='sqlite:///' + str(tmp_path / 'test.db'),
+        STORAGE_DIR=str(tmp_path / 'files')
+    ))
+
+    client = app.test_client()
+
+    def token():
+        return {
+            'X-CSRF-Token': client.get('/api/session').json['csrf']
+        }
+
+    credentials = dict(
+        username='alice',
+        password='test-password-123'
+    )
+
+    assert client.post(
+        '/api/register',
+        json=credentials,
+        headers=token()
+    ).status_code == 201
+
+    assert client.post(
+        '/api/login',
+        json=credentials,
+        headers=token()
+    ).status_code == 200
+
+    for filename in (
+        '../traversal.txt',
+        '..\\traversal.txt',
+        '/tmp/traversal.txt',
+        '..'
+    ):
+        response = client.post(
+            '/api/files',
+            data={
+                'file': (io.BytesIO(b'test'), filename)
+            },
+            headers=token()
+        )
+
+        assert response.status_code == 400
+        assert response.json['error'] == 'Invalid filename'
+
+    assert client.get('/api/files').json == []
+    assert list((tmp_path / 'files').iterdir()) == []
+    assert not (tmp_path / 'traversal.txt').exists()
+
+
+def test_upload_size_limit(tmp_path):
+    app = create_app(dict(
+        TESTING=True,
+        SECRET_KEY='test-only',
+        DATABASE_URL='sqlite:///' + str(tmp_path / 'test.db'),
+        STORAGE_DIR=str(tmp_path / 'files')
+    ))
+
+    client = app.test_client()
+
+    def token():
+        return {
+            'X-CSRF-Token': client.get('/api/session').json['csrf']
+        }
+
+    credentials = dict(
+        username='alice',
+        password='test-password-123'
+    )
+
+    assert client.post(
+        '/api/register',
+        json=credentials,
+        headers=token()
+    ).status_code == 201
+
+    assert client.post(
+        '/api/login',
+        json=credentials,
+        headers=token()
+    ).status_code == 200
+
+    response = client.post(
+        '/api/files',
+        data={
+            'file': (
+                io.BytesIO(b'A' * (30 * 1024 * 1024)),
+                'large.txt'
+            )
+        },
+        headers=token()
+    )
+
+    assert response.status_code == 413
+    assert response.json['error'] == 'Request exceeds 25 MiB'
+    assert client.get('/api/files').json == []
+    assert list((tmp_path / 'files').iterdir()) == []
