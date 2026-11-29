@@ -1,0 +1,379 @@
+{
+  "collection_status": "COMPLETE",
+  "scope": "Read-only source/evidence collection; no deployment or security tests executed.",
+  "scan_notice": "Scan files are allowlisted projections. Their original SHA-256 is recorded separately.",
+  "files": [
+    {
+      "name": "runtime/app/c-script-metadata.json",
+      "source": {
+        "paths": [
+          "/opt/cloudvault/backup_files.sh",
+          "/opt/cloudvault/watch_login_fail.sh"
+        ],
+        "operation": "existence and SHA-256 only",
+        "host": "172.16.100.4"
+      },
+      "sha256": "8e8060e582246ba5f00e3673499abaaccc56634ad2def78f87c8ef001db8e36d",
+      "bytes": 199
+    },
+    {
+      "name": "source/app/.dockerignore",
+      "source": {
+        "path": "/opt/cloud-vault/app/.dockerignore",
+        "host": "172.16.100.4"
+      },
+      "sha256": "4a064624dd342ac72f7ef109881eb08962b714a2dbf7639cf3fc8ac4e8fa2917",
+      "bytes": 54
+    },
+    {
+      "name": "source/app/Dockerfile",
+      "source": {
+        "path": "/opt/cloud-vault/app/Dockerfile",
+        "host": "172.16.100.4"
+      },
+      "sha256": "81e307af18baef5929ae80ae12ffebc08f6e63935fc98e7509706a00b0beb8da",
+      "bytes": 445
+    },
+    {
+      "name": "source/app/main.py",
+      "source": {
+        "path": "/opt/cloud-vault/app/main.py",
+        "host": "172.16.100.4"
+      },
+      "sha256": "f8f0259f2deb3f41aede0882958fa33a0eb821c9feb147281ee7946bb6f1e2e8",
+      "bytes": 5851
+    },
+    {
+      "name": "source/app/requirements.txt",
+      "source": {
+        "path": "/opt/cloud-vault/app/requirements.txt",
+        "host": "172.16.100.4"
+      },
+      "sha256": "1e77cf656263b171a1e447198655b02e9e94e68966a0c43b917b3ea0051add30",
+      "bytes": 100
+    },
+    {
+      "name": "source/web/.dockerignore",
+      "source": {
+        "path": "/opt/cloud-vault/web/.dockerignore",
+        "host": "172.16.100.4"
+      },
+      "sha256": "4a064624dd342ac72f7ef109881eb08962b714a2dbf7639cf3fc8ac4e8fa2917",
+      "bytes": 54
+    },
+    {
+      "name": "source/web/Dockerfile",
+      "source": {
+        "path": "/opt/cloud-vault/web/Dockerfile",
+        "host": "172.16.100.4"
+      },
+      "sha256": "fd2c868ede8473424291c9686655b9955e051974ab2eec210adf61f07cd51b35",
+      "bytes": 553
+    },
+    {
+      "name": "source/web/app.js",
+      "source": {
+        "path": "/opt/cloud-vault/web/app.js",
+        "host": "172.16.100.4"
+      },
+      "sha256": "d8324c04180c95d2c74cfa58d6907ea51e478f5f7d4b2170f5d086cb20e3bdcb",
+      "bytes": 3703
+    },
+    {
+      "name": "source/web/default.conf.template",
+      "source": {
+        "path": "/opt/cloud-vault/web/default.conf.template",
+        "host": "172.16.100.4"
+      },
+      "sha256": "3fd7bea58d4badeca453e0aa29b73101f428aecfc78b981e44e8b55684472064",
+      "bytes": 608
+    },
+    {
+      "name": "source/web/index.html",
+      "source": {
+        "path": "/opt/cloud-vault/web/index.html",
+        "host": "172.16.100.4"
+      },
+      "sha256": "2a67e12e640077b2fcbf1a0bbb3c24d85745976b41eb7d8479cb2a9601f56a30",
+      "bytes": 1444
+    },
+    {
+      "name": "source/web/nginx.conf",
+      "source": {
+        "path": "/opt/cloud-vault/web/nginx.conf",
+        "host": "172.16.100.4"
+      },
+      "sha256": "6fb41c5b9162d86c56238bebf0b63ce8f6e9fb1f35947dbdfc7c7ba5d1c38800",
+      "bytes": 527
+    },
+    {
+      "name": "source/web/style.css",
+      "source": {
+        "path": "/opt/cloud-vault/web/style.css",
+        "host": "172.16.100.4"
+      },
+      "sha256": "94a623bbb3aa70706b54d253b6cc40081aabcc7ed444b86c30c92f5b58fb338f",
+      "bytes": 961
+    },
+    {
+      "name": "source/tests/test_app.py",
+      "source": {
+        "path": "/opt/cloud-vault/tests/test_app.py",
+        "host": "172.16.100.4"
+      },
+      "sha256": "846355dce2b248762c62e8c3bce341f702de614e83d667366ea5cc82cd9ff17b",
+      "bytes": 4253
+    },
+    {
+      "name": "source/tests/test_security_gate.py",
+      "source": {
+        "path": "/opt/cloud-vault/tests/test_security_gate.py",
+        "host": "172.16.100.4"
+      },
+      "sha256": "3c0461a9bab3233d4cb23ab775e3baad8fabe112db9d3b32586f8591a897719c",
+      "bytes": 4118
+    },
+    {
+      "name": "source/security/security_gate.py",
+      "source": {
+        "path": "/opt/cloud-vault/security/security_gate.py",
+        "host": "172.16.100.4"
+      },
+      "sha256": "62fbe5959c037a4c772cad6ac048216efaf23b3fb27f4036c221e6c57ced5315",
+      "bytes": 2571
+    },
+    {
+      "name": "source/security/exceptions.json",
+      "source": {
+        "path": "/opt/cloud-vault/security/exceptions.json",
+        "host": "172.16.100.4"
+      },
+      "sha256": "584e697cce0eb005ea6f0037f5757f418c6cad912bcca8f486ed97c7cdfa7fe1",
+      "bytes": 23
+    },
+    {
+      "name": "source/compose.yaml",
+      "source": {
+        "path": "/opt/cloud-vault/compose.yaml",
+        "host": "172.16.100.4"
+      },
+      "sha256": "c0470f2e3b0ae6cacea9a3577026e793be212d604f83545bee62a56e89054559",
+      "bytes": 773
+    },
+    {
+      "name": "source/deploy/deploy.sh",
+      "source": {
+        "path": "/opt/cloud-vault/deploy/deploy.sh",
+        "host": "172.16.100.4"
+      },
+      "sha256": "e778d9b9dcaadb21ba31015a6913e359781f65b3197ee7f721070c41575aa557",
+      "bytes": 2026
+    },
+    {
+      "name": "source-meta/git-head.txt",
+      "source": {
+        "path": "/opt/cloud-vault",
+        "operation": "git rev-parse HEAD",
+        "host": "172.16.100.4"
+      },
+      "sha256": "6e04d63b4635e6acd1bdfb81230e367c2fe9da8ff7a9c9dbd88a77e47cb94214",
+      "bytes": 41
+    },
+    {
+      "name": "source-meta/git-diff-name-status.txt",
+      "source": {
+        "path": "/opt/cloud-vault",
+        "operation": "git diff --name-status; allowlist only",
+        "host": "172.16.100.4"
+      },
+      "sha256": "e2ba33cbccef879ab141a00d1295f188e1c811c3e20aeea02fd997c694c627cc",
+      "bytes": 34
+    },
+    {
+      "name": "scan-projections/trivy-app.json",
+      "source": {
+        "path": "/opt/cloud-vault/trivy-app.json",
+        "host": "172.16.100.4"
+      },
+      "representation": "allowlisted projection, not the raw original",
+      "original_sha256": "c73fbc5be20454d11a704d5af4112196a55c49ac9f0786fb7802c30081f62b97",
+      "original_bytes": 597901,
+      "sha256": "f121b6c201b311dfb1d4f0aba5b5e88ea8cd400775d843f9af7ca468ce37d90a",
+      "bytes": 584489
+    },
+    {
+      "name": "scan-projections/trivy-web.json",
+      "source": {
+        "path": "/opt/cloud-vault/trivy-web.json",
+        "host": "172.16.100.4"
+      },
+      "representation": "allowlisted projection, not the raw original",
+      "original_sha256": "60cd320888f105a3ef046e691b93fe7ab57447f0d1977809d9331fd625d214ec",
+      "original_bytes": 163637,
+      "sha256": "eca948fe2d20e6561d9513df25209adc19f785e0c9b398ca02e0bdaedf0c89af",
+      "bytes": 142120
+    },
+    {
+      "name": "runtime/app/selected-inspect.json",
+      "source": {
+        "container": "vault-app",
+        "operation": "docker inspect; selected fields only",
+        "host": "172.16.100.4"
+      },
+      "sha256": "527d79c85d668d4f80d87e3e46081941b74535bd4940365083d721f4eb623c80",
+      "bytes": 621
+    },
+    {
+      "name": "runtime/app/srv/main.py",
+      "source": {
+        "container": "vault-app",
+        "path": "/srv/main.py",
+        "host": "172.16.100.4"
+      },
+      "sha256": "f8f0259f2deb3f41aede0882958fa33a0eb821c9feb147281ee7946bb6f1e2e8",
+      "bytes": 5851
+    },
+    {
+      "name": "runtime/app/srv/requirements.txt",
+      "source": {
+        "container": "vault-app",
+        "path": "/srv/requirements.txt",
+        "host": "172.16.100.4"
+      },
+      "sha256": "1e77cf656263b171a1e447198655b02e9e94e68966a0c43b917b3ea0051add30",
+      "bytes": 100
+    },
+    {
+      "name": "runtime/web/selected-inspect.json",
+      "source": {
+        "container": "vault-web",
+        "operation": "docker inspect; selected fields only",
+        "host": "172.16.100.5"
+      },
+      "sha256": "109c845f96c667adf15b8d88ab649cb83cd84a60d6d2d01ee396000bd4fcb8ee",
+      "bytes": 499
+    },
+    {
+      "name": "runtime/web/usr/share/nginx/html/index.html",
+      "source": {
+        "container": "vault-web",
+        "path": "/usr/share/nginx/html/index.html",
+        "host": "172.16.100.5"
+      },
+      "sha256": "2a67e12e640077b2fcbf1a0bbb3c24d85745976b41eb7d8479cb2a9601f56a30",
+      "bytes": 1444
+    },
+    {
+      "name": "runtime/web/usr/share/nginx/html/style.css",
+      "source": {
+        "container": "vault-web",
+        "path": "/usr/share/nginx/html/style.css",
+        "host": "172.16.100.5"
+      },
+      "sha256": "94a623bbb3aa70706b54d253b6cc40081aabcc7ed444b86c30c92f5b58fb338f",
+      "bytes": 961
+    },
+    {
+      "name": "runtime/web/usr/share/nginx/html/app.js",
+      "source": {
+        "container": "vault-web",
+        "path": "/usr/share/nginx/html/app.js",
+        "host": "172.16.100.5"
+      },
+      "sha256": "d8324c04180c95d2c74cfa58d6907ea51e478f5f7d4b2170f5d086cb20e3bdcb",
+      "bytes": 3703
+    },
+    {
+      "name": "runtime/web/etc/nginx/nginx.conf",
+      "source": {
+        "container": "vault-web",
+        "path": "/etc/nginx/nginx.conf",
+        "host": "172.16.100.5"
+      },
+      "sha256": "6fb41c5b9162d86c56238bebf0b63ce8f6e9fb1f35947dbdfc7c7ba5d1c38800",
+      "bytes": 527
+    },
+    {
+      "name": "runtime/web/etc/nginx/templates/default.conf.template",
+      "source": {
+        "container": "vault-web",
+        "path": "/etc/nginx/templates/default.conf.template",
+        "host": "172.16.100.5"
+      },
+      "sha256": "3fd7bea58d4badeca453e0aa29b73101f428aecfc78b981e44e8b55684472064",
+      "bytes": 608
+    },
+    {
+      "name": "runtime/web/tmp/nginx-conf/default.conf",
+      "source": {
+        "container": "vault-web",
+        "path": "/tmp/nginx-conf/default.conf",
+        "host": "172.16.100.5"
+      },
+      "sha256": "5a30e0efa2931ed409174aa58507be86634bddccd869b7afa9dc9a13bc74f463",
+      "bytes": 612
+    },
+    {
+      "name": "runtime/db/c-script-metadata.json",
+      "source": {
+        "paths": [
+          "/opt/cloudvault/backup_db.sh",
+          "/opt/cloudvault/watch_db_denied.sh"
+        ],
+        "operation": "existence and SHA-256 only",
+        "host": "172.16.100.3"
+      },
+      "sha256": "e09bcbc7212fdaa4f648eda441f7cdcc5c7817e064bfde4e6dd4281bd04e6822",
+      "bytes": 195
+    },
+    {
+      "name": "runtime/db/mariadb-metadata.json",
+      "source": {
+        "operation": "MariaDB local socket; allowlisted metadata queries and service state only",
+        "host": "172.16.100.3"
+      },
+      "sha256": "29dccd661ae39eb8f40a79448e8047d50e90de12424de3675ef0753a595faf12",
+      "bytes": 1315
+    }
+  ],
+  "missing_optional": [],
+  "selected_source_runtime_matches": [
+    {
+      "source": "source/app/main.py",
+      "runtime": "runtime/app/srv/main.py",
+      "equal": true
+    },
+    {
+      "source": "source/app/requirements.txt",
+      "runtime": "runtime/app/srv/requirements.txt",
+      "equal": true
+    },
+    {
+      "source": "source/web/index.html",
+      "runtime": "runtime/web/usr/share/nginx/html/index.html",
+      "equal": true
+    },
+    {
+      "source": "source/web/style.css",
+      "runtime": "runtime/web/usr/share/nginx/html/style.css",
+      "equal": true
+    },
+    {
+      "source": "source/web/app.js",
+      "runtime": "runtime/web/usr/share/nginx/html/app.js",
+      "equal": true
+    },
+    {
+      "source": "source/web/nginx.conf",
+      "runtime": "runtime/web/etc/nginx/nginx.conf",
+      "equal": true
+    },
+    {
+      "source": "source/web/default.conf.template",
+      "runtime": "runtime/web/etc/nginx/templates/default.conf.template",
+      "equal": true
+    }
+  ],
+  "comparison_scope": "Selected file bytes only; not a complete build provenance attestation.",
+  "collected_at": "2026-11-29T15:46:20.487325+00:00"
+}

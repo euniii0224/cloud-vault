@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-29T17:14:46.996020+00:00",
+  "scope": "Local tests of operations logic, mocked remote commands, and archive helpers. No live VM execution.",
+  "python": "3.12.14",
+  "suite_results": [
+    {
+      "file": "tests/test_check_db.py",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "checked_at": "2026-11-29T16:41:53.109607+00:00",
+      "rerun_for_db_json_fix": true
+    },
+    {
+      "file": "tests/test_monitor.py",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "checked_at": "2026-11-29T16:18:13.746472+00:00",
+      "rerun_for_db_json_fix": false
+    },
+    {
+      "file": "tests/test_paired_backup.py",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "checked_at": "2026-11-29T16:18:13.746472+00:00",
+      "rerun_for_db_json_fix": false
+    },
+    {
+      "file": "tests/test_finish_integration.py",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "sha256": "10cf5a455bddc9ac1f680f919ce191f1e74a9752e4005ba55aa1448a7326b8bd",
+      "checked_at": "2026-11-29T17:14:46.996020+00:00",
+      "rerun_for_backup_resume_fix": true
+    },
+    {
+      "file": "tests/test_resume_after_backup.py",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "sha256": "4a11deac6d2e2d063d9444ef0f3edc0d3b39f1755c609144a941f7a0cdab1b48",
+      "checked_at": "2026-11-29T17:14:46.996020+00:00",
+      "rerun_for_backup_resume_fix": true
+    },
+    {
+      "file": "tests/test_resume_backup_verifier.py",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "sha256": "6eeae30b5cbdb62f25091f29dbb17d900449b025cec61881db2c1b0450a1cbad",
+      "checked_at": "2026-11-29T17:14:46.996020+00:00",
+      "rerun_for_backup_resume_fix": true
+    }
+  ],
+  "tests_total": 100,
+  "operations_sha256": {
+    "ops/check_db.py": "d62d350e0adf161b5d6ef7e30b642fa6faad58e4aef1a75ebe2b59a7f6c851c3",
+    "ops/finish_integration.py": "adde77b5f733d2266d38c7367e2205e6989606ecb3ed4180d603a1664a7be9c5",
+    "ops/monitor.py": "4c0ea453241e41486cf1fedf4e80a95f5b9e8e9d8913d2ee12950db4e220874c",
+    "ops/paired_backup.py": "e0daac88b428bf5ca2f2e29018048193f17a3d6b9fc2d423b4153a1ab48d416b",
+    "ops/resume_after_backup.py": "21404efe7ebab7b01f17a769b125bebbf1222415f05f6dea51cbba5e0ac6019e"
+  },
+  "app_pytest_suite_rerun": false,
+  "live_vm_validation": "PENDING",
+  "test_files_sha256": {
+    "tests/test_check_db.py": "8307f436b58425b04177859342f739dea2fcdf233872e3600123c9866fbfcca8",
+    "tests/test_monitor.py": "e3c9795f0ce3379e18104f7b128aa8cb27962b235b94de8d4003efd562af08d6",
+    "tests/test_paired_backup.py": "065cd875cb0d366d105f802b67bd02877b1290514560ed655f33ea45ec332137",
+    "tests/test_finish_integration.py": "10cf5a455bddc9ac1f680f919ce191f1e74a9752e4005ba55aa1448a7326b8bd",
+    "tests/test_resume_after_backup.py": "4a11deac6d2e2d063d9444ef0f3edc0d3b39f1755c609144a941f7a0cdab1b48",
+    "tests/test_resume_backup_verifier.py": "6eeae30b5cbdb62f25091f29dbb17d900449b025cec61881db2c1b0450a1cbad"
+  },
+  "verification_round": "backup-completion-and-resume",
+  "tests_rerun_this_round": 55,
+  "unchanged_test_results_reused": 45
+}

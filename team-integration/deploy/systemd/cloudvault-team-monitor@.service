@@ -1,0 +1,15 @@
+# Cloud Vault team integration
+[Unit]
+Description=Cloud Vault %i log check
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/cloudvault-team/monitor.py --role %i --once
+User=root
+UMask=0077
+TimeoutStartSec=2min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+

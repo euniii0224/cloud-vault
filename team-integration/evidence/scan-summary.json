@@ -1,0 +1,44 @@
+{
+  "status": "EXISTING_SCAN_REVIEW",
+  "scope": "Collected projections, not a new scan; freshness metadata incomplete",
+  "security_gate": "FAILED",
+  "approved_exceptions": 0,
+  "images": {
+    "app": {
+      "image_id": "sha256:77e41e20198fb0bad6c043ee0bd53459873b3c2b700ce2fdf3489be4c188112f",
+      "os": {
+        "Family": "debian",
+        "Name": "13.8"
+      },
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 53,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "high_unique_cves": 13,
+      "high_with_fixed_version": 0,
+      "projection_sha256": "f121b6c201b311dfb1d4f0aba5b5e88ea8cd400775d843f9af7ca468ce37d90a",
+      "source_report_sha256": "c73fbc5be20454d11a704d5af4112196a55c49ac9f0786fb7802c30081f62b97"
+    },
+    "web": {
+      "image_id": "sha256:a9e766ee8ae31608453c495f0c94c3dca2e3bbfa20b0a8b10ac5a3a0b5be4277",
+      "os": {
+        "Family": "alpine",
+        "Name": "3.24.4"
+      },
+      "severity_counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "high_unique_cves": 0,
+      "high_with_fixed_version": 0,
+      "projection_sha256": "eca948fe2d20e6561d9513df25209adc19f785e0c9b398ca02e0bdaedf0c89af",
+      "source_report_sha256": "60cd320888f105a3ef046e691b93fe7ab57447f0d1977809d9331fd625d214ec"
+    }
+  }
+}

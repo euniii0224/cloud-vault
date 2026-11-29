@@ -1,0 +1,128 @@
+{
+  "status": "COLLECTED_NOT_A_NEW_LIVE_TEST",
+  "collected_at": "2026-11-29T15:46:20.487325+00:00",
+  "input_zip_sha256": "f77d1962b2e5fb753ff203c9189fea2bc5c6d7dedd10b5166363f33a5f36eab4",
+  "base_commit": "8f9b01a7e484dd8a8b875f271e48758d8b3f012f",
+  "c_commit": "da36075616fb3be97c41569466e55dc653175c2e",
+  "submission_commit": "abcef2449cfd9523c67c154ad3e882aa1f3e0ec3",
+  "app": {
+    "image_id": "sha256:77e41e20198fb0bad6c043ee0bd53459873b3c2b700ce2fdf3489be4c188112f",
+    "name": "/vault-app",
+    "running": true,
+    "user": "storage",
+    "working_dir": "/srv",
+    "readonly_rootfs": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "memory": 805306368,
+    "nano_cpus": 1000000000,
+    "pids_limit": 128,
+    "port_bindings": {
+      "8000/tcp": [
+        {
+          "HostIp": "172.16.100.4",
+          "HostPort": "8000"
+        }
+      ]
+    },
+    "mounts": [
+      {
+        "name": "vault-data",
+        "type": "volume",
+        "destination": "/data",
+        "rw": true
+      }
+    ]
+  },
+  "web": {
+    "image_id": "sha256:a9e766ee8ae31608453c495f0c94c3dca2e3bbfa20b0a8b10ac5a3a0b5be4277",
+    "name": "/vault-web",
+    "running": true,
+    "user": "nginx",
+    "working_dir": "/",
+    "readonly_rootfs": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "memory": 268435456,
+    "nano_cpus": 1000000000,
+    "pids_limit": 64,
+    "port_bindings": {
+      "8080/tcp": [
+        {
+          "HostIp": "172.16.100.5",
+          "HostPort": "80"
+        }
+      ]
+    },
+    "mounts": []
+  },
+  "selected_source_runtime_matches": [
+    {
+      "source": "source/app/main.py",
+      "runtime": "runtime/app/srv/main.py",
+      "equal": true
+    },
+    {
+      "source": "source/app/requirements.txt",
+      "runtime": "runtime/app/srv/requirements.txt",
+      "equal": true
+    },
+    {
+      "source": "source/web/index.html",
+      "runtime": "runtime/web/usr/share/nginx/html/index.html",
+      "equal": true
+    },
+    {
+      "source": "source/web/style.css",
+      "runtime": "runtime/web/usr/share/nginx/html/style.css",
+      "equal": true
+    },
+    {
+      "source": "source/web/app.js",
+      "runtime": "runtime/web/usr/share/nginx/html/app.js",
+      "equal": true
+    },
+    {
+      "source": "source/web/nginx.conf",
+      "runtime": "runtime/web/etc/nginx/nginx.conf",
+      "equal": true
+    },
+    {
+      "source": "source/web/default.conf.template",
+      "runtime": "runtime/web/etc/nginx/templates/default.conf.template",
+      "equal": true
+    }
+  ],
+  "security_gate": "FAILED",
+  "critical": 0,
+  "high_package_cve_pairs": 53,
+  "high_unique_cves": 13,
+  "approved_exceptions": 0,
+  "source_files": {
+    "app/.dockerignore": "4a064624dd342ac72f7ef109881eb08962b714a2dbf7639cf3fc8ac4e8fa2917",
+    "app/Dockerfile": "81e307af18baef5929ae80ae12ffebc08f6e63935fc98e7509706a00b0beb8da",
+    "app/main.py": "f8f0259f2deb3f41aede0882958fa33a0eb821c9feb147281ee7946bb6f1e2e8",
+    "app/requirements.txt": "1e77cf656263b171a1e447198655b02e9e94e68966a0c43b917b3ea0051add30",
+    "web/.dockerignore": "4a064624dd342ac72f7ef109881eb08962b714a2dbf7639cf3fc8ac4e8fa2917",
+    "web/Dockerfile": "fd2c868ede8473424291c9686655b9955e051974ab2eec210adf61f07cd51b35",
+    "web/app.js": "d8324c04180c95d2c74cfa58d6907ea51e478f5f7d4b2170f5d086cb20e3bdcb",
+    "web/default.conf.template": "3fd7bea58d4badeca453e0aa29b73101f428aecfc78b981e44e8b55684472064",
+    "web/index.html": "2a67e12e640077b2fcbf1a0bbb3c24d85745976b41eb7d8479cb2a9601f56a30",
+    "web/nginx.conf": "6fb41c5b9162d86c56238bebf0b63ce8f6e9fb1f35947dbdfc7c7ba5d1c38800",
+    "web/style.css": "94a623bbb3aa70706b54d253b6cc40081aabcc7ed444b86c30c92f5b58fb338f",
+    "tests/test_app.py": "846355dce2b248762c62e8c3bce341f702de614e83d667366ea5cc82cd9ff17b",
+    "tests/test_security_gate.py": "3c0461a9bab3233d4cb23ab775e3baad8fabe112db9d3b32586f8591a897719c",
+    "security/security_gate.py": "62fbe5959c037a4c772cad6ac048216efaf23b3fb27f4036c221e6c57ced5315",
+    "security/exceptions.json": "584e697cce0eb005ea6f0037f5757f418c6cad912bcca8f486ed97c7cdfa7fe1",
+    "compose.yaml": "c0470f2e3b0ae6cacea9a3577026e793be212d604f83545bee62a56e89054559",
+    "deploy/deploy.sh": "e778d9b9dcaadb21ba31015a6913e359781f65b3197ee7f721070c41575aa557"
+  }
+}

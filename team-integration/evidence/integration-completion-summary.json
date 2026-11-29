@@ -1,0 +1,68 @@
+{
+  "status": "OPERATIONS_PASS",
+  "verified_at": "2026-11-29T17:35:04.622948+00:00",
+  "source_report": "team-integration-20261129T171902Z-04ad49.json",
+  "source_report_sha256": "f74801e55bd809a410415c7d83657c436aa8e7f3d379d12c87309516ff9463a3",
+  "source_zip_sha256": "1f06eafd8fd81cf16b392f187d6295d4b4d034d4fef7787cdf0ae7bd21fea9d2",
+  "completed_at_kst": "2026-11-30T02:21:56.479673+09:00",
+  "scope": "Existing three-VM service plus integrated database policy checks, real detection probes, paired backup and operational timers. Original report preserved byte for byte.",
+  "results": {
+    "database_policy_passed": 21,
+    "selected_runtime_source_files_matched": 7,
+    "installed_operation_file_copies_verified": 10,
+    "installed_unique_payloads_unchanged_from_executed_bundle": 7,
+    "network_allowed_checks": 2,
+    "network_blocked_checks": 2,
+    "login_failure_probe_responses": [
+      401,
+      401,
+      401,
+      401,
+      401,
+      401
+    ],
+    "login_failure_events": 6,
+    "login_failure_alert": true,
+    "database_denial_code": 1045,
+    "database_denial_events": 1,
+    "database_denial_alert": true,
+    "timers_active_enabled": 3,
+    "backup_status": "PASS",
+    "backup_file_count": 2,
+    "backup_run_id": "20261129T164846Z-d09bb3",
+    "backup_started_at": "2026-11-29T16:48:46.496001+00:00",
+    "backup_completed_at": "2026-11-29T16:50:01.873805+00:00",
+    "app_pause_seconds": 50.63,
+    "app_pause_is_recovery_rto": false,
+    "final_service_health": "PASS"
+  },
+  "execution_lineage": {
+    "original_run_id": "20261129T164554Z-1210c0",
+    "original_run_status": "FAIL",
+    "original_report_sha256": "70f0ef04e3729de379299c5a4ec260cd4064f09abfced098874f6ecf33607a1e",
+    "original_report_received_separately": false,
+    "resumed_run_id": "20261129T171902Z-04ad49",
+    "executed_bundle_id": "c3f6476b762a05a216f01e905954cea8f429b95b1289857be48ef3e5554e5ed9",
+    "executed_bundle_archive": "executed-dbfix-bundle.zip",
+    "executed_bundle_zip_sha256": "774e5dfcdc88c24b66fcea9070cc8afcff7909dccefc0715f35f2930b8318110",
+    "resume_tool_sha256": "21404efe7ebab7b01f17a769b125bebbf1222415f05f6dea51cbba5e0ac6019e",
+    "backup_reexecuted": false,
+    "newest_controller_reapplied": false
+  },
+  "security_gate": "FAILED",
+  "remaining_high_findings": 53,
+  "approved_exceptions": 0,
+  "limitations": [
+    "Timer activation and scheduled next time were verified; subsequent scheduled firing was not observed in this report.",
+    "The paired backup was verified; this run did not perform a new restore test.",
+    "The latest controller completion-detection fix has local regression tests; live completion used the pinned prior bundle plus the resume tool.",
+    "The original failed report is referenced by path and hash in the successful report; it was not included in the uploaded ZIP."
+  ],
+  "publication_compatibility": {
+    "status": "PASS",
+    "tests": 126,
+    "subtests": 83,
+    "report": "local-ci-compatibility.json",
+    "scope": "Local root CI test command only; no remote workflow run or image rescan."
+  }
+}

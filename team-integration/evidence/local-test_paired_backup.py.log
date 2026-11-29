@@ -1,0 +1,19 @@
+test_actual_helper_code_produces_matching_inventory_and_tar (test_paired_backup.PairedBackupTests.test_actual_helper_code_produces_matching_inventory_and_tar) ... ok
+test_archive_rejects_traversal_links_duplicates_and_wrong_content (test_paired_backup.PairedBackupTests.test_archive_rejects_traversal_links_duplicates_and_wrong_content) ... ok
+test_changed_payload_fails_complete_verification (test_paired_backup.PairedBackupTests.test_changed_payload_fails_complete_verification) ... ok
+test_complete_pair_is_valid_and_status_has_no_data (test_paired_backup.PairedBackupTests.test_complete_pair_is_valid_and_status_has_no_data) ... ok
+test_dump_failure_keeps_partial_private_and_recovers (test_paired_backup.PairedBackupTests.test_dump_failure_keeps_partial_private_and_recovers) ... ok
+test_helper_uses_exact_image_and_readonly_isolated_volume (test_paired_backup.PairedBackupTests.test_helper_uses_exact_image_and_readonly_isolated_volume) ... ok
+test_interrupt_during_capture_recovers (test_paired_backup.PairedBackupTests.test_interrupt_during_capture_recovers) ... ok
+test_inventory_mismatch_stops_capture_and_recovers (test_paired_backup.PairedBackupTests.test_inventory_mismatch_stops_capture_and_recovers) ... ok
+test_lost_start_response_retries_recovery (test_paired_backup.PairedBackupTests.test_lost_start_response_retries_recovery) ... ok
+test_preflight_failure_replaces_stale_success_status_without_stopping_app (test_paired_backup.PairedBackupTests.test_preflight_failure_replaces_stale_success_status_without_stopping_app) ... ok
+test_recovery_failure_cannot_mark_pair_complete (test_paired_backup.PairedBackupTests.test_recovery_failure_cannot_mark_pair_complete) ... ok
+test_retention_keeps_two_latest_successes_even_when_all_old (test_paired_backup.PairedBackupTests.test_retention_keeps_two_latest_successes_even_when_all_old) ... ok
+test_retention_preserves_recent_pairs_incomplete_and_invalid_paths (test_paired_backup.PairedBackupTests.test_retention_preserves_recent_pairs_incomplete_and_invalid_paths) ... ok
+test_stop_failure_still_attempts_restart (test_paired_backup.PairedBackupTests.test_stop_failure_still_attempts_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.193s
+
+OK

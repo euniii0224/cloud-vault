@@ -1,0 +1,19 @@
+test_alert_retry_uses_stable_event_id (test_monitor.MonitorTests.test_alert_retry_uses_stable_event_id) ... ok
+test_check_does_not_create_state_or_alert_files (test_monitor.MonitorTests.test_check_does_not_create_state_or_alert_files) ... ok
+test_corrupt_state_is_not_silently_overwritten (test_monitor.MonitorTests.test_corrupt_state_is_not_silently_overwritten) ... ok
+test_db_config_uses_journal_and_rejects_silent_denial_logging (test_monitor.MonitorTests.test_db_config_uses_journal_and_rejects_silent_denial_logging) ... ok
+test_docker_counts_exact_token_in_window_and_both_streams (test_monitor.MonitorTests.test_docker_counts_exact_token_in_window_and_both_streams) ... ok
+test_failed_command_does_not_become_zero_or_echo_secret (test_monitor.MonitorTests.test_failed_command_does_not_become_zero_or_echo_secret) ... ok
+test_file_partial_record_rotation_and_truncation (test_monitor.MonitorTests.test_file_partial_record_rotation_and_truncation) ... ok
+test_journal_baseline_ignores_old_denials_then_counts_new (test_monitor.MonitorTests.test_journal_baseline_ignores_old_denials_then_counts_new) ... ok
+test_journal_cursor_loss_fails_instead_of_skipping_entries (test_monitor.MonitorTests.test_journal_cursor_loss_fails_instead_of_skipping_entries) ... ok
+test_journal_empty_history_and_invalid_records_fail (test_monitor.MonitorTests.test_journal_empty_history_and_invalid_records_fail) ... ok
+test_matching_docker_record_without_timestamp_is_error (test_monitor.MonitorTests.test_matching_docker_record_without_timestamp_is_error) ... ok
+test_missing_file_is_error_not_zero_denials (test_monitor.MonitorTests.test_missing_file_is_error_not_zero_denials) ... ok
+test_successful_once_only_writes_sanitized_alert (test_monitor.MonitorTests.test_successful_once_only_writes_sanitized_alert) ... ok
+test_threshold_crossing_rearms_without_alert_flood (test_monitor.MonitorTests.test_threshold_crossing_rearms_without_alert_flood) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.006s
+
+OK

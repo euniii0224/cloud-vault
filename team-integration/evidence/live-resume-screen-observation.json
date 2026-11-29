@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "evidence_type": "user_supplied_terminal_screenshot",
+  "recorded_at": "2026-11-29T17:26:34.639397+00:00",
+  "source_image_filename": "image(20261129-172307).png",
+  "source_image_sha256": "9df96416c741a7252c8d3389402340ed82ac5d3c60c9f39b899837b947c57216",
+  "raw_result_json_received": false,
+  "observed_original_execution": {
+    "run_id": "20261129T164554Z-1210c0",
+    "phase": "PAIRED_BACKUP_RUNNING_APP_WILL_RESTART",
+    "error_type": "RuntimeError",
+    "error_code": "BACKUP_SERVICE_TIMEOUT",
+    "result_filename": "team-integration-20261129T164554Z-1210c0.json"
+  },
+  "observed_resumed_execution": {
+    "run_id": "20261129T171902Z-04ad49",
+    "completion_marker": "TEAM_INTEGRATION_PASS",
+    "progress_markers": [
+      "EXISTING_BACKUP_PAIR_VERIFIED",
+      "PREVIOUS_INSTALLER_ALREADY_EXITED",
+      "PREVIOUS_WAIT_CLOSED",
+      "INTEGRATION_PREFLIGHT",
+      "READ_ONLY_DB_POLICY",
+      "LOG_SOURCE_PREFLIGHT",
+      "CURRENT_SERVICE_LINKS",
+      "VERIFY_INSTALLED_OPERATIONS_AND_COMPLETED_BACKUP",
+      "ENABLE_VERIFIED_OPERATIONS_TIMERS"
+    ],
+    "result_filename": "team-integration-20261129T171902Z-04ad49.json",
+    "share_result_filename": "team-integration-result-20261129T171902Z-04ad49.zip"
+  },
+  "observed_security_gate": {
+    "status": "FAILED",
+    "high": 53,
+    "approved_exceptions": 0
+  },
+  "execution_source": {
+    "dbfix_bundle_id": "c3f6476b762a05a216f01e905954cea8f429b95b1289857be48ef3e5554e5ed9",
+    "resume_tool_sha256": "21404efe7ebab7b01f17a769b125bebbf1222415f05f6dea51cbba5e0ac6019e"
+  },
+  "interpretation": "Operational integration success is visible. Detailed checks, timer properties and backup run metadata will be verified from the original result JSON. This record is a screenshot transcription, not a generated replacement for that JSON."
+}

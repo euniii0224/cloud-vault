@@ -1,0 +1,115 @@
+{
+  "status": "OPERATIONS_INTEGRATION_VERIFIED",
+  "branch": "Integration",
+  "scope": "Independent integrated folder; original submissions and branches retained.",
+  "origins": {
+    "B": {
+      "repository": "euniii0224/cloud-vault",
+      "commit": "8f9b01a7e484dd8a8b875f271e48758d8b3f012f",
+      "paths": [
+        "app",
+        "web",
+        "tests",
+        "security"
+      ]
+    },
+    "C": {
+      "repository": "euniii0224/cloud-vault",
+      "commit": "da36075616fb3be97c41569466e55dc653175c2e",
+      "path": "cloudvault-C",
+      "adapted_ideas": [
+        "database schema and least privilege",
+        "database policy checks",
+        "failed login and database denial monitoring",
+        "scheduled backup and retention"
+      ]
+    },
+    "Minseok": {
+      "commit": "abcef2449cfd9523c67c154ad3e882aa1f3e0ec3",
+      "path": "submissions/minseok",
+      "adapted_file": "ops/backup_restore.py",
+      "work": [
+        "OpenNebula/QEMU three VMs",
+        "existing runtime deployment and live verification",
+        "paired backup and isolated data restore",
+        "source reconciliation and operations integration"
+      ]
+    }
+  },
+  "collection": {
+    "filename": "cloudvault-integration-inputs-20261129T154620487325Z.zip",
+    "sha256": "f77d1962b2e5fb753ff203c9189fea2bc5c6d7dedd10b5166363f33a5f36eab4",
+    "entries": 35,
+    "manifest_payload_hashes_verified": 34,
+    "selected_runtime_matches": 7
+  },
+  "source_changes_from_B": [
+    "app/main.py",
+    "tests/test_app.py"
+  ],
+  "source_unchanged_from_B": 15,
+  "original_compose_and_deploy_copied": false,
+  "scan_representation": "Allowlisted projections from live collection; not fresh scans. Original SHA-256 in collection manifest.",
+  "live_operations_validation": "PASS: original result JSON verified; security gate remains FAILED",
+  "credentials_or_user_backup_data_included": false,
+  "live_execution": {
+    "dbfix_bundle_id": "c3f6476b762a05a216f01e905954cea8f429b95b1289857be48ef3e5554e5ed9",
+    "resume_tool_sha256": "21404efe7ebab7b01f17a769b125bebbf1222415f05f6dea51cbba5e0ac6019e",
+    "original_run_id": "20261129T164554Z-1210c0",
+    "resumed_run_id": "20261129T171902Z-04ad49",
+    "expected_result_filename": "team-integration-20261129T171902Z-04ad49.json",
+    "observation": "evidence/live-resume-screen-observation.json",
+    "raw_result_json_received": true,
+    "newest_working_bundle_reapplied": false,
+    "result_path": "evidence/team-integration-20261129T171902Z-04ad49.json",
+    "result_sha256": "f74801e55bd809a410415c7d83657c436aa8e7f3d379d12c87309516ff9463a3",
+    "result_zip_sha256": "1f06eafd8fd81cf16b392f187d6295d4b4d034d4fef7787cdf0ae7bd21fea9d2",
+    "completed_at": "2026-11-29T17:21:56.479673+00:00",
+    "archive_path": "evidence/executed-dbfix-bundle.zip",
+    "archive_sha256": "774e5dfcdc88c24b66fcea9070cc8afcff7909dccefc0715f35f2930b8318110",
+    "current_installed_payloads_unchanged_from_executed_bundle": [
+      "ops/check_db.py",
+      "ops/monitor.py",
+      "ops/paired_backup.py",
+      "deploy/systemd/cloudvault-team-backup.service",
+      "deploy/systemd/cloudvault-team-backup.timer",
+      "deploy/systemd/cloudvault-team-monitor@.service",
+      "deploy/systemd/cloudvault-team-monitor@.timer"
+    ],
+    "original_failed_report_available": false,
+    "original_failed_report_sha256": "70f0ef04e3729de379299c5a4ec260cd4064f09abfced098874f6ecf33607a1e"
+  },
+  "evidence_scope": "Personal records, local unit tests, live integration result, and existing vulnerability reports are recorded separately.",
+  "post_collection_changes": [
+    {
+      "paths": [
+        "tests/__init__.py",
+        "tests/test_app.py"
+      ],
+      "reason": "Separate integration tests from root tests and explicitly load the integration application. Application implementation unchanged.",
+      "validation": "evidence/local-ci-compatibility.json"
+    },
+    {
+      "paths": [
+        "db/accounts.sql"
+      ],
+      "reason": "Correct explanatory comments for AUTO_CREATE_SCHEMA=0, no CREATE grant, and paired backup via local root socket. Original SQL statements and placeholder values retained."
+    },
+    {
+      "paths": [
+        "ops/finish_integration.py",
+        "ops/resume_after_backup.py"
+      ],
+      "reason": "Fix backup completion handling and add verified resume path. Actual VM used preserved original DB-fix bundle plus the pinned resume tool; newest whole installer was not reapplied.",
+      "validation": "docs/backup-completion-fix.md"
+    }
+  ],
+  "publication_validation": {
+    "status": "PASS",
+    "test_report": "evidence/local-ci-compatibility.json",
+    "total_tests": 126,
+    "subtests": 83,
+    "remote_actions_run_claimed": false,
+    "root_workflow_changed": false
+  }
+}

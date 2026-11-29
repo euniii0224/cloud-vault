@@ -1,0 +1,13 @@
+# Cloud Vault team integration
+[Unit]
+Description=Cloud Vault daily paired backup at 03:00 Korea time
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 Asia/Seoul
+Persistent=false
+AccuracySec=1min
+Unit=cloudvault-team-backup.service
+
+[Install]
+WantedBy=timers.target
+

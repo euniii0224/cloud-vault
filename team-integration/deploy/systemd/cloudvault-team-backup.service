@@ -1,0 +1,16 @@
+# Cloud Vault team integration
+[Unit]
+Description=Cloud Vault paired database and file backup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/cloudvault-team/paired_backup.py --run --expected-image sha256:77e41e20198fb0bad6c043ee0bd53459873b3c2b700ce2fdf3489be4c188112f
+User=root
+UMask=0077
+TimeoutStartSec=15min
+TimeoutStopSec=3min
+KillSignal=SIGTERM
+PrivateTmp=true
+

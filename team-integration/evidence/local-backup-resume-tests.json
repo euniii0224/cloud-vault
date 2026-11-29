@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-29T17:14:46.996020+00:00",
+  "scope": "Local regression tests for completed-backup detection and resume. Real temporary backup files are validated; remote commands and services are mocked. No live VM execution.",
+  "suite_results": [
+    {
+      "file": "tests/test_finish_integration.py",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "sha256": "10cf5a455bddc9ac1f680f919ce191f1e74a9752e4005ba55aa1448a7326b8bd"
+    },
+    {
+      "file": "tests/test_resume_after_backup.py",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "sha256": "4a11deac6d2e2d063d9444ef0f3edc0d3b39f1755c609144a941f7a0cdab1b48"
+    },
+    {
+      "file": "tests/test_resume_backup_verifier.py",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "passed": true,
+      "sha256": "6eeae30b5cbdb62f25091f29dbb17d900449b025cec61881db2c1b0450a1cbad"
+    }
+  ],
+  "tests_total": 55,
+  "operations_sha256": {
+    "ops/finish_integration.py": "adde77b5f733d2266d38c7367e2205e6989606ecb3ed4180d603a1664a7be9c5",
+    "ops/resume_after_backup.py": "21404efe7ebab7b01f17a769b125bebbf1222415f05f6dea51cbba5e0ac6019e",
+    "ops/paired_backup.py": "e0daac88b428bf5ca2f2e29018048193f17a3d6b9fc2d423b4153a1ab48d416b"
+  },
+  "live_resume_validation": "PENDING",
+  "security_gate": "FAILED (existing HIGH 53, no approved exceptions)"
+}

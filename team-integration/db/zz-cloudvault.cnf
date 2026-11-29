@@ -1,0 +1,22 @@
+# Cloud Vault 통합 환경용 MariaDB 설정 참고본
+# C의 db/zz-cloudvault.cnf를 Ubuntu와 현재 DB 주소에 맞췄다.
+# Ubuntu 경로: /etc/mysql/mariadb.conf.d/zz-cloudvault.cnf
+# 운영 통합 스크립트는 이 파일을 덮어쓰거나 MariaDB를 재시작하지 않는다.
+
+[mysqld]
+# 내부용 네트워크 IP에서만 접속을 받음 (0.0.0.0 금지)
+bind-address = 172.16.100.3
+port = 3306
+
+# 한글 파일명 대비
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+
+# DNS 조회 없이 IP로만 계정 확인 (계정을 'vault'@'IP' 형태로 만들었기 때문)
+skip-name-resolve
+
+# 클라이언트 파일을 읽는 LOAD DATA LOCAL INFILE 비활성화
+local-infile = 0
+
+# 접속 거부를 에러 로그에 기록. 현재 Ubuntu에서는 systemd journal을 사용한다.
+log_warnings = 2

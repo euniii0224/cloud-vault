@@ -1,0 +1,619 @@
+{
+  "status": "PASS",
+  "mode": "apply",
+  "run_id": "20261129T171902Z-04ad49",
+  "started_at": "2026-11-29T17:19:02.760044+00:00",
+  "checks": {
+    "web_app_db_health": "PASS",
+    "app_runtime": {
+      "image_id": "sha256:77e41e20198fb0bad6c043ee0bd53459873b3c2b700ce2fdf3489be4c188112f",
+      "running": true,
+      "user": "storage",
+      "readonly_rootfs": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "memory": 805306368,
+      "nano_cpus": 1000000000,
+      "pids_limit": 128,
+      "port_bindings": {
+        "8000/tcp": [
+          {
+            "HostIp": "172.16.100.4",
+            "HostPort": "8000"
+          }
+        ]
+      }
+    },
+    "web_runtime": {
+      "image_id": "sha256:a9e766ee8ae31608453c495f0c94c3dca2e3bbfa20b0a8b10ac5a3a0b5be4277",
+      "running": true,
+      "user": "nginx",
+      "readonly_rootfs": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "memory": 268435456,
+      "nano_cpus": 1000000000,
+      "pids_limit": 64,
+      "port_bindings": {
+        "8080/tcp": [
+          {
+            "HostIp": "172.16.100.5",
+            "HostPort": "80"
+          }
+        ]
+      }
+    },
+    "selected_runtime_source_files": {
+      "status": "PASS",
+      "count": 7
+    },
+    "database_policy": {
+      "account": "'vault'@'172.16.100.4'",
+      "checked_at": "2026-11-29T17:19:56.029779+00:00",
+      "checks": [
+        {
+          "detail": "MariaDB server metadata is available.",
+          "name": "server_metadata",
+          "status": "PASS"
+        },
+        {
+          "detail": "Expected private address and port 3306.",
+          "name": "listen_address",
+          "status": "PASS"
+        },
+        {
+          "detail": "LOCAL INFILE is disabled.",
+          "name": "local_infile_disabled",
+          "status": "PASS"
+        },
+        {
+          "detail": "IP-based account matching is configured.",
+          "name": "name_resolution_disabled",
+          "status": "PASS"
+        },
+        {
+          "detail": "Expected server character set.",
+          "name": "server_utf8mb4",
+          "status": "PASS"
+        },
+        {
+          "detail": "Expected database exists with the agreed character set.",
+          "name": "database_utf8mb4",
+          "status": "PASS"
+        },
+        {
+          "detail": "Exactly users and files are InnoDB tables using utf8mb4_unicode_ci.",
+          "name": "table_engines",
+          "status": "PASS"
+        },
+        {
+          "detail": "Column types, lengths, NOT NULL flags and INSERT column order match the app.",
+          "name": "app_columns_and_order",
+          "status": "PASS"
+        },
+        {
+          "detail": "Both UUID id columns are primary keys.",
+          "name": "primary_keys",
+          "status": "PASS"
+        },
+        {
+          "detail": "The username column has the expected single-column uniqueness constraint.",
+          "name": "username_unique",
+          "status": "PASS"
+        },
+        {
+          "detail": "files.owner references users.id with restrictive rules.",
+          "name": "file_owner_foreign_key",
+          "status": "PASS"
+        },
+        {
+          "detail": "Exactly one application account exists at the App VM address.",
+          "name": "account_host_restricted",
+          "status": "PASS"
+        },
+        {
+          "detail": "Anonymous MariaDB accounts are absent.",
+          "name": "anonymous_accounts_absent",
+          "status": "PASS"
+        },
+        {
+          "detail": "No PUBLIC principal exists; any PUBLIC grants would require a separate inherited-privilege review.",
+          "name": "public_role_absent",
+          "status": "PASS"
+        },
+        {
+          "detail": "No global privileges beyond USAGE and no global grant option.",
+          "name": "no_global_privileges",
+          "status": "PASS"
+        },
+        {
+          "detail": "Only SELECT, INSERT and DELETE on cloudvault.*; no schema grant option or other database grants.",
+          "name": "schema_minimum_privileges",
+          "status": "PASS"
+        },
+        {
+          "detail": "No separate table-level grants.",
+          "name": "no_table_grants",
+          "status": "PASS"
+        },
+        {
+          "detail": "No separate column-level grants.",
+          "name": "no_column_grants",
+          "status": "PASS"
+        },
+        {
+          "detail": "No role grants to the application user.",
+          "name": "no_role_grants",
+          "status": "PASS"
+        },
+        {
+          "detail": "No incoming or outgoing application proxy grants.",
+          "name": "no_proxy_grants",
+          "status": "PASS"
+        },
+        {
+          "detail": "No stored-routine grants to the application user.",
+          "name": "no_routine_grants",
+          "status": "PASS"
+        }
+      ],
+      "database": "cloudvault",
+      "metadata": {
+        "accounts": [
+          {
+            "host": "172.16.100.4",
+            "is_role": "N",
+            "user": "vault"
+          }
+        ],
+        "column_privileges": [],
+        "columns": [
+          {
+            "char_length": 36,
+            "collation": "utf8mb4_unicode_ci",
+            "column": "id",
+            "column_type": "varchar(36)",
+            "extra": "",
+            "nullable": "NO",
+            "position": 1,
+            "table": "files",
+            "type": "varchar"
+          },
+          {
+            "char_length": 36,
+            "collation": "utf8mb4_unicode_ci",
+            "column": "owner",
+            "column_type": "varchar(36)",
+            "extra": "",
+            "nullable": "NO",
+            "position": 2,
+            "table": "files",
+            "type": "varchar"
+          },
+          {
+            "char_length": 255,
+            "collation": "utf8mb4_unicode_ci",
+            "column": "name",
+            "column_type": "varchar(255)",
+            "extra": "",
+            "nullable": "NO",
+            "position": 3,
+            "table": "files",
+            "type": "varchar"
+          },
+          {
+            "char_length": null,
+            "collation": null,
+            "column": "size",
+            "column_type": "bigint(20)",
+            "extra": "",
+            "nullable": "NO",
+            "position": 4,
+            "table": "files",
+            "type": "bigint"
+          },
+          {
+            "char_length": 36,
+            "collation": "utf8mb4_unicode_ci",
+            "column": "id",
+            "column_type": "varchar(36)",
+            "extra": "",
+            "nullable": "NO",
+            "position": 1,
+            "table": "users",
+            "type": "varchar"
+          },
+          {
+            "char_length": 80,
+            "collation": "utf8mb4_unicode_ci",
+            "column": "username",
+            "column_type": "varchar(80)",
+            "extra": "",
+            "nullable": "NO",
+            "position": 2,
+            "table": "users",
+            "type": "varchar"
+          },
+          {
+            "char_length": 255,
+            "collation": "utf8mb4_unicode_ci",
+            "column": "password_hash",
+            "column_type": "varchar(255)",
+            "extra": "",
+            "nullable": "NO",
+            "position": 3,
+            "table": "users",
+            "type": "varchar"
+          }
+        ],
+        "database": [
+          {
+            "charset": "utf8mb4",
+            "collation": "utf8mb4_unicode_ci",
+            "name": "cloudvault"
+          }
+        ],
+        "foreign_key_rules": [
+          {
+            "constraint": "files_ibfk_1",
+            "delete_rule": "RESTRICT",
+            "reference_schema": "cloudvault",
+            "reference_table": "users",
+            "table": "files",
+            "update_rule": "RESTRICT"
+          }
+        ],
+        "global_privileges": [
+          {
+            "grantable": "NO",
+            "privilege": "USAGE"
+          }
+        ],
+        "keys": [
+          {
+            "column": "owner",
+            "constraint": "files_ibfk_1",
+            "kind": "FOREIGN KEY",
+            "position": 1,
+            "reference_column": "id",
+            "reference_schema": "cloudvault",
+            "reference_table": "users",
+            "table": "files"
+          },
+          {
+            "column": "id",
+            "constraint": "PRIMARY",
+            "kind": "PRIMARY KEY",
+            "position": 1,
+            "reference_column": null,
+            "reference_schema": null,
+            "reference_table": null,
+            "table": "files"
+          },
+          {
+            "column": "id",
+            "constraint": "PRIMARY",
+            "kind": "PRIMARY KEY",
+            "position": 1,
+            "reference_column": null,
+            "reference_schema": null,
+            "reference_table": null,
+            "table": "users"
+          },
+          {
+            "column": "username",
+            "constraint": "username",
+            "kind": "UNIQUE",
+            "position": 1,
+            "reference_column": null,
+            "reference_schema": null,
+            "reference_table": null,
+            "table": "users"
+          }
+        ],
+        "proxy_privileges": [],
+        "roles": [],
+        "routine_privileges": [],
+        "schema_privileges": [
+          {
+            "grantable": "NO",
+            "privilege": "DELETE",
+            "schema": "cloudvault"
+          },
+          {
+            "grantable": "NO",
+            "privilege": "INSERT",
+            "schema": "cloudvault"
+          },
+          {
+            "grantable": "NO",
+            "privilege": "SELECT",
+            "schema": "cloudvault"
+          }
+        ],
+        "server": [
+          {
+            "bind_address": "172.16.100.3",
+            "character_set_server": "utf8mb4",
+            "collation_server": "utf8mb4_unicode_ci",
+            "local_infile": 0,
+            "port": 3306,
+            "skip_name_resolve": 1,
+            "version": "10.11.14-MariaDB-0ubuntu0.24.04.1"
+          }
+        ],
+        "table_privileges": [],
+        "tables": [
+          {
+            "collation": "utf8mb4_unicode_ci",
+            "engine": "InnoDB",
+            "table": "files",
+            "type": "BASE TABLE"
+          },
+          {
+            "collation": "utf8mb4_unicode_ci",
+            "engine": "InnoDB",
+            "table": "users",
+            "type": "BASE TABLE"
+          }
+        ]
+      },
+      "scope": "Read-only MariaDB metadata checks. No table rows, credentials, password hashes, DDL, DML, grants, or restore operations. This does not prove network enforcement.",
+      "status": "PASS"
+    },
+    "app_log_source": {
+      "alert_emitted": false,
+      "alert_event_id": null,
+      "baseline_created": false,
+      "container": "vault-app",
+      "count": 0,
+      "logging_driver": "json-file",
+      "role": "app",
+      "source_fingerprint": "fa81034f5e63724f9c1146d7e9956d2db5c10f892806edcc0189ccc2fa8dbaea",
+      "source_type": "docker",
+      "status": "ready",
+      "threshold": 5,
+      "threshold_reached": false,
+      "window_seconds": 300
+    },
+    "db_log_source": {
+      "alert_emitted": false,
+      "alert_event_id": null,
+      "baseline_created": false,
+      "count": 0,
+      "log_warnings": 2,
+      "role": "db",
+      "source_fingerprint": "3bd806855f09a7f0fff33aef31864844b80c70a255b4d2d96bade7fee2e22a14",
+      "source_type": "journald",
+      "status": "ready",
+      "unit": "mariadb.service"
+    },
+    "app_database_account": {
+      "account": "vault@172.16.100.4"
+    },
+    "APP_TO_DB": "PASS",
+    "WEB_TO_APP": "PASS",
+    "WEB_TO_DB_BLOCK": "PASS",
+    "DB_TO_APP_BLOCK": "PASS",
+    "installed_operations_hashes": [
+      {
+        "status": "PASS",
+        "role": "db",
+        "files": 4
+      },
+      {
+        "status": "PASS",
+        "role": "app",
+        "files": 3
+      },
+      {
+        "status": "PASS",
+        "role": "frontend",
+        "files": 3
+      }
+    ],
+    "login_failure_detection": {
+      "http_statuses": [
+        401,
+        401,
+        401,
+        401,
+        401,
+        401
+      ],
+      "new_login_failed_events": 6,
+      "monitor": {
+        "alert_emitted": true,
+        "alert_event_id": "20c2df2a3ca084ef7b44ce1b49fad8fc0d92500e2d9c2c391f0160e89bb0ee16",
+        "baseline_created": true,
+        "container": "vault-app",
+        "count": 6,
+        "logging_driver": "json-file",
+        "role": "app",
+        "source_fingerprint": "fa81034f5e63724f9c1146d7e9956d2db5c10f892806edcc0189ccc2fa8dbaea",
+        "source_type": "docker",
+        "status": "ok",
+        "threshold": 5,
+        "threshold_reached": true,
+        "window_seconds": 300
+      }
+    },
+    "database_denial_detection": {
+      "client": {
+        "denied": true,
+        "error_code": 1045
+      },
+      "monitor": {
+        "alert_emitted": true,
+        "alert_event_id": "e812c716f1fcefa5f06a5c9b45956a9bee2febae7ab2e1180e5968b56e5143db",
+        "baseline_created": false,
+        "count": 1,
+        "log_warnings": 2,
+        "role": "db",
+        "source_fingerprint": "3bd806855f09a7f0fff33aef31864844b80c70a255b4d2d96bade7fee2e22a14",
+        "source_reset": null,
+        "source_type": "journald",
+        "status": "ok",
+        "unit": "mariadb.service"
+      }
+    },
+    "paired_backup_preflight": {
+      "app_image_id": "sha256:77e41e20198fb0bad6c043ee0bd53459873b3c2b700ce2fdf3489be4c188112f",
+      "app_running": true,
+      "health": "PASS",
+      "operation": "paired_backup_preflight",
+      "status": "READY"
+    },
+    "new_paired_backup": {
+      "schema_version": 1,
+      "operation": "paired_backup",
+      "run_id": "20261129T164846Z-d09bb3",
+      "status": "PASS",
+      "phase": "COMPLETE",
+      "started_at": "2026-11-29T16:48:46.496001+00:00",
+      "completed_at": "2026-11-29T16:50:01.873805+00:00",
+      "scope": "Paired DB/files backup only; no restore performed.",
+      "app_image_id": "sha256:77e41e20198fb0bad6c043ee0bd53459873b3c2b700ce2fdf3489be4c188112f",
+      "app_running": true,
+      "health": "PASS",
+      "private_backup": "/var/lib/cloudvault-team/backups/20261129T164846Z-d09bb3",
+      "app_pause_seconds": 50.63,
+      "pause_scope": "Stop request through start and health recovery; not recovery RTO.",
+      "post_restart_health": "PASS",
+      "file_count": 2,
+      "payloads": {
+        "database.sql": {
+          "bytes": 3271,
+          "sha256": "7c5336baf27fa77305b8321c7905f591d905039c2c412aed5fe58641f457a32e"
+        },
+        "files-manifest.json": {
+          "bytes": 421,
+          "sha256": "974f98f72326d25f24d9bf291ded56634c900e1180088d5d34f065924b2404b4"
+        },
+        "files.tar": {
+          "bytes": 10240,
+          "sha256": "b6d57309ade33dbe5d1f4c81f7ef2a4ac7e469698164c30b721b641c52fa2b4c"
+        }
+      },
+      "retention": {
+        "days": 7,
+        "deleted_runs": [],
+        "minimum_successful_pairs_kept": 2,
+        "unverified_entries_preserved": 0
+      }
+    },
+    "backup_systemd_service": {
+      "LoadState": "loaded",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "ExecMainStartTimestamp": ""
+    },
+    "existing_backup_revalidation": {
+      "status": "PASS",
+      "manifest_sha256": "90d172a547f6a5477407aca8492ba938ca93bea09a543890c7f0fe1bbbf1b91c",
+      "installed_script_sha256": "e0daac88b428bf5ca2f2e29018048193f17a3d6b9fc2d423b4153a1ab48d416b",
+      "confirmed_at": "2026-11-29T17:21:01.952235+00:00"
+    },
+    "app_production_monitor": {
+      "alert_emitted": false,
+      "alert_event_id": null,
+      "baseline_created": true,
+      "container": "vault-app",
+      "count": 0,
+      "logging_driver": "json-file",
+      "role": "app",
+      "source_fingerprint": "fa81034f5e63724f9c1146d7e9956d2db5c10f892806edcc0189ccc2fa8dbaea",
+      "source_type": "docker",
+      "status": "ok",
+      "threshold": 5,
+      "threshold_reached": false,
+      "window_seconds": 300
+    },
+    "cloudvault-team-monitor@app.timer@172.16.100.4": {
+      "NextElapseUSecRealtime": "",
+      "NextElapseUSecMonotonic": "5h 21min 32.170798s",
+      "ActiveState": "active",
+      "UnitFileState": "enabled"
+    },
+    "db_production_monitor": {
+      "alert_emitted": false,
+      "alert_event_id": null,
+      "baseline_created": true,
+      "count": 0,
+      "log_warnings": 2,
+      "role": "db",
+      "source_fingerprint": "3bd806855f09a7f0fff33aef31864844b80c70a255b4d2d96bade7fee2e22a14",
+      "source_type": "journald",
+      "status": "ok",
+      "unit": "mariadb.service"
+    },
+    "cloudvault-team-monitor@db.timer@172.16.100.3": {
+      "NextElapseUSecRealtime": "",
+      "NextElapseUSecMonotonic": "5h 50min 35.963865s",
+      "ActiveState": "active",
+      "UnitFileState": "enabled"
+    },
+    "cloudvault-team-backup.timer@frontend": {
+      "NextElapseUSecRealtime": "Mon 2026-11-30 03:00:00 KST",
+      "NextElapseUSecMonotonic": "0",
+      "ActiveState": "active",
+      "UnitFileState": "enabled"
+    },
+    "post_apply_service": "PASS"
+  },
+  "changes": [],
+  "security_gate": "FAILED",
+  "security_note": "The existing HIGH 53 findings remain unapproved; operations validation is separate.",
+  "phase": "ENABLE_VERIFIED_OPERATIONS_TIMERS",
+  "resume": {
+    "reason": "Completed backup report was not detected by the installer wait condition.",
+    "source_report": "/home/msk/cloudvault-evidence/team-integration-20261129T164554Z-1210c0.json",
+    "source_report_sha256": "70f0ef04e3729de379299c5a4ec260cd4064f09abfced098874f6ecf33607a1e",
+    "source_run_id": "20261129T164554Z-1210c0",
+    "source_status": "FAIL",
+    "source_bundle_id": "c3f6476b762a05a216f01e905954cea8f429b95b1289857be48ef3e5554e5ed9",
+    "resume_tool_sha256": "21404efe7ebab7b01f17a769b125bebbf1222415f05f6dea51cbba5e0ac6019e",
+    "controller_action": {
+      "action": "already_exited"
+    },
+    "backup_reexecuted": false,
+    "original_report_preserved": true,
+    "checks_reused_from_original": [
+      "login_failure_detection",
+      "database_denial_detection",
+      "paired_backup_preflight"
+    ]
+  },
+  "bundle_id": "c3f6476b762a05a216f01e905954cea8f429b95b1289857be48ef3e5554e5ed9",
+  "input_collection_sha256": "f77d1962b2e5fb753ff203c9189fea2bc5c6d7dedd10b5166363f33a5f36eab4",
+  "previous_installation": [
+    {
+      "status": "INSTALLED",
+      "role": "db",
+      "files": 4
+    },
+    {
+      "status": "INSTALLED",
+      "role": "app",
+      "files": 3
+    },
+    {
+      "status": "INSTALLED",
+      "role": "frontend",
+      "files": 3
+    }
+  ],
+  "completed_at": "2026-11-29T17:21:56.479673+00:00",
+  "scope": "Operations integration on the existing three VMs; live detector probes and paired backup."
+}

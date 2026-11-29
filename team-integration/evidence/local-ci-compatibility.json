@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "scope": "Local compatibility with the existing root CI test command; not a remote GitHub Actions run or a live VM test.",
+  "recorded_at": "2026-11-29T17:40:52.305425+00:00",
+  "run_log_mtime_utc": "2026-11-29T17:36:05.089433+00:00",
+  "repository_base_commit": "abcef2449cfd9523c67c154ad3e882aa1f3e0ec3",
+  "python": "3.12.14",
+  "pytest": "9.2.0",
+  "dependency_source": "app/requirements.txt plus pytest in an isolated virtual environment",
+  "working_directory": "repository root",
+  "command": "PYTHONPATH=app pytest -q",
+  "collection": {
+    "status": "PASS",
+    "tests": 126,
+    "exit_code": 0,
+    "log": "local-ci-collection.log"
+  },
+  "execution": {
+    "status": "PASS",
+    "tests_passed": 126,
+    "subtests_passed": 83,
+    "elapsed_seconds": 2.83,
+    "exit_code": 0,
+    "log": "local-ci-compatibility.log"
+  },
+  "composition": {
+    "integration_operations_tests": 100,
+    "root_app_and_security_gate_tests": 13,
+    "integration_app_and_security_gate_tests": 13
+  },
+  "import_isolation_verified": {
+    "root_test_app": "app/main.py",
+    "integration_test_app": "team-integration/app/main.py",
+    "create_app_functions_are_distinct": true
+  },
+  "change_scope": [
+    "team-integration/tests/__init__.py",
+    "team-integration/tests/test_app.py"
+  ],
+  "root_application_and_workflow_unchanged": true,
+  "source_files_sha256": {
+    ".github/workflows/ci.yml": "588ae00523681530665e91265fc43dc6f684f310d9a9789c0aaa078daea4040a",
+    "app/main.py": "29c6f1bd982c7f428f92c0bf6cf9acae95c2ff20f10a29c0612c94664336ac79",
+    "app/requirements.txt": "1e77cf656263b171a1e447198655b02e9e94e68966a0c43b917b3ea0051add30",
+    "team-integration/app/main.py": "f8f0259f2deb3f41aede0882958fa33a0eb821c9feb147281ee7946bb6f1e2e8",
+    "team-integration/app/requirements.txt": "1e77cf656263b171a1e447198655b02e9e94e68966a0c43b917b3ea0051add30",
+    "team-integration/ops/check_db.py": "d62d350e0adf161b5d6ef7e30b642fa6faad58e4aef1a75ebe2b59a7f6c851c3",
+    "team-integration/ops/finish_integration.py": "adde77b5f733d2266d38c7367e2205e6989606ecb3ed4180d603a1664a7be9c5",
+    "team-integration/ops/monitor.py": "4c0ea453241e41486cf1fedf4e80a95f5b9e8e9d8913d2ee12950db4e220874c",
+    "team-integration/ops/paired_backup.py": "e0daac88b428bf5ca2f2e29018048193f17a3d6b9fc2d423b4153a1ab48d416b",
+    "team-integration/ops/resume_after_backup.py": "21404efe7ebab7b01f17a769b125bebbf1222415f05f6dea51cbba5e0ac6019e",
+    "team-integration/security/security_gate.py": "62fbe5959c037a4c772cad6ac048216efaf23b3fb27f4036c221e6c57ced5315",
+    "team-integration/tests/__init__.py": "cd94252816814e832b94a44d1dce9ee4059d071c5148557eff1f8b92b573f413",
+    "team-integration/tests/test_app.py": "ce72b7e137b2f2a79c41845781703e3441956334006b6bb7e94d9f08626b862c",
+    "team-integration/tests/test_check_db.py": "8307f436b58425b04177859342f739dea2fcdf233872e3600123c9866fbfcca8",
+    "team-integration/tests/test_finish_integration.py": "10cf5a455bddc9ac1f680f919ce191f1e74a9752e4005ba55aa1448a7326b8bd",
+    "team-integration/tests/test_monitor.py": "e3c9795f0ce3379e18104f7b128aa8cb27962b235b94de8d4003efd562af08d6",
+    "team-integration/tests/test_paired_backup.py": "065cd875cb0d366d105f802b67bd02877b1290514560ed655f33ea45ec332137",
+    "team-integration/tests/test_resume_after_backup.py": "4a11deac6d2e2d063d9444ef0f3edc0d3b39f1755c609144a941f7a0cdab1b48",
+    "team-integration/tests/test_resume_backup_verifier.py": "6eeae30b5cbdb62f25091f29dbb17d900449b025cec61881db2c1b0450a1cbad",
+    "team-integration/tests/test_security_gate.py": "3c0461a9bab3233d4cb23ab775e3baad8fabe112db9d3b32586f8591a897719c",
+    "tests/test_app.py": "76cc6e9b3fd3387bf7ad04531de43e55e9e4057584c7265f4ea739dec1595c93",
+    "tests/test_security_gate.py": "3c0461a9bab3233d4cb23ab775e3baad8fabe112db9d3b32586f8591a897719c"
+  },
+  "security_gate": "Existing deployed-image gate remains FAILED: HIGH 53; no approved exceptions. Unit tests validate gate behavior, not a vulnerability-free image.",
+  "historical_tests_record": "local-test-summary.json is preserved as the earlier test round; its PENDING live status refers to that time."
+}

@@ -1,0 +1,15 @@
+test_active_service_is_refused (test_resume_backup_verifier.ResumeBackupVerifierTests.test_active_service_is_refused) ... ok
+test_backup_older_than_original_run_is_refused (test_resume_backup_verifier.ResumeBackupVerifierTests.test_backup_older_than_original_run_is_refused) ... ok
+test_changed_actual_backup_payload_is_refused (test_resume_backup_verifier.ResumeBackupVerifierTests.test_changed_actual_backup_payload_is_refused) ... ok
+test_completed_pair_passes_with_empty_unit_timestamp_and_distinct_completion_times (test_resume_backup_verifier.ResumeBackupVerifierTests.test_completed_pair_passes_with_empty_unit_timestamp_and_distinct_completion_times) ... ok
+test_expected_run_mismatch_is_refused (test_resume_backup_verifier.ResumeBackupVerifierTests.test_expected_run_mismatch_is_refused) ... ok
+test_manifest_health_mismatch_is_refused (test_resume_backup_verifier.ResumeBackupVerifierTests.test_manifest_health_mismatch_is_refused) ... ok
+test_naive_start_timestamp_is_refused (test_resume_backup_verifier.ResumeBackupVerifierTests.test_naive_start_timestamp_is_refused) ... ok
+test_report_health_failure_is_refused (test_resume_backup_verifier.ResumeBackupVerifierTests.test_report_health_failure_is_refused) ... ok
+test_report_payload_mismatch_is_refused (test_resume_backup_verifier.ResumeBackupVerifierTests.test_report_payload_mismatch_is_refused) ... ok
+test_unsuccessful_unit_is_refused (test_resume_backup_verifier.ResumeBackupVerifierTests.test_unsuccessful_unit_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.126s
+
+OK

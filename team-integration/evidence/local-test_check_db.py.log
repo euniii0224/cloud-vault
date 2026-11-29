@@ -1,0 +1,22 @@
+test_cli_preserves_error_status_and_safe_stage (test_check_db.CollectionTests.test_cli_preserves_error_status_and_safe_stage) ... ok
+test_invalid_output_and_timeout_are_errors (test_check_db.CollectionTests.test_invalid_output_and_timeout_are_errors) ... ok
+test_queries_are_metadata_selects_only (test_check_db.CollectionTests.test_queries_are_metadata_selects_only) ... ok
+test_runner_masks_sql_error_text (test_check_db.CollectionTests.test_runner_masks_sql_error_text) ... ok
+test_runner_uses_socket_and_json_rows (test_check_db.CollectionTests.test_runner_uses_socket_and_json_rows) ... ok
+test_cascading_or_cross_schema_fk_fails (test_check_db.PolicyTests.test_cascading_or_cross_schema_fk_fails) ... ok
+test_expected_schema_and_policy_pass (test_check_db.PolicyTests.test_expected_schema_and_policy_pass) ... ok
+test_extra_global_or_schema_privilege_fails (test_check_db.PolicyTests.test_extra_global_or_schema_privilege_fails) ... ok
+test_failed_or_missing_metadata_is_not_a_pass (test_check_db.PolicyTests.test_failed_or_missing_metadata_is_not_a_pass) ... ok
+test_grant_option_fails (test_check_db.PolicyTests.test_grant_option_fails) ... ok
+test_insert_column_order_mismatch_fails (test_check_db.PolicyTests.test_insert_column_order_mismatch_fails) ... ok
+test_invalid_policy_never_reaches_sql (test_check_db.PolicyTests.test_invalid_policy_never_reaches_sql) ... ok
+test_missing_owner_fk_or_username_unique_fails (test_check_db.PolicyTests.test_missing_owner_fk_or_username_unique_fails) ... ok
+test_nullable_short_hash_or_unsigned_size_fail (test_check_db.PolicyTests.test_nullable_short_hash_or_unsigned_size_fail) ... ok
+test_public_role_and_anonymous_user_fail (test_check_db.PolicyTests.test_public_role_and_anonymous_user_fail) ... ok
+test_separate_grants_and_roles_do_not_slip_through (test_check_db.PolicyTests.test_separate_grants_and_roles_do_not_slip_through) ... ok
+test_wildcard_host_and_missing_account_fail (test_check_db.PolicyTests.test_wildcard_host_and_missing_account_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.005s
+
+OK

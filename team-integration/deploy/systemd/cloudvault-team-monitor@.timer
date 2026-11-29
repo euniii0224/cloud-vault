@@ -1,0 +1,13 @@
+# Cloud Vault team integration
+[Unit]
+Description=Check Cloud Vault %i logs every minute
+
+[Timer]
+OnActiveSec=1min
+OnUnitActiveSec=1min
+AccuracySec=5s
+Unit=cloudvault-team-monitor@%i.service
+
+[Install]
+WantedBy=timers.target
+
