@@ -60,16 +60,17 @@ def test_path_traversal(tmp_path):
         '..'
     ):
         boundary = 'SecurityTestBoundary'
+        escaped_filename = filename.replace('\\', '\\\\')
 
         body = (
             f'--{boundary}\r\n'
             f'Content-Disposition: form-data; '
-            f'name="file"; filename="{filename}"\r\n'
+            f'name="file"; filename="{escaped_filename}"\r\n'
             f'Content-Type: application/octet-stream\r\n'
             f'\r\n'
             f'test\r\n'
             f'--{boundary}--\r\n'
-        ).encode('utf-8')
+    ).encode('utf-8')
 
         response = client.post(
             '/api/files',
