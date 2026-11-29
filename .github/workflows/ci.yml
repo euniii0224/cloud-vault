@@ -17,9 +17,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - run: pip install -r app/requirements.txt pytest
+      - name: Install dependencies
+        run: pip install -r app/requirements.txt pytest
 
-      - run: PYTHONPATH=app pytest -q
+      - name: Pytest
+        run: PYTHONPATH=app pytest -q
 
       - name: Gitleaks
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.3 git /repo --redact
@@ -27,17 +29,76 @@ jobs:
       - name: Build Docker images
         run: docker build --pull -t vault-app:ci app && docker build --pull -t vault-web:ci web
 
-      - name: Trivy App Security Scan
+      - name: Trivy App Security Report
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: vault-app:ci
+          format: json
+          output: trivy-app.json
+          scanners: vuln
           severity: HIGH,CRITICAL
-          exit-code: '1'
+          exit-code: '0'
 
-      - name: Trivy Web Security Scan
-        if: ${{ success() || failure() }}
+      - name: Trivy Web Security Report
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: vault-web:ci
+          format: json
+          output: trivy-web.json
+          scanners: vuln
           severity: HIGH,CRITICAL
-          exit-code: '1'
+          exit-code: '0'
+
+      - name: Upload Security Reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-security-reports
+          path: |
+            trivy-app.json
+            trivy-web.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Security Gate
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+
+          blocked = 0
+          review = 0
+
+          for filename in ["trivy-app.json", "trivy-web.json"]:
+              print(f"\n=== {filename} ===")
+
+              with open(filename, encoding="utf-8") as f:
+                  report = json.load(f)
+
+              if not report.get("Results"):
+                  sys.exit(f"Missing scan results: {filename}")
+
+              for result in report["Results"]:
+                  for vuln in result.get("Vulnerabilities") or []:
+                      severity = vuln.get("Severity")
+                      fixed = vuln.get("FixedVersion") or ""
+                      cve = vuln.get("VulnerabilityID")
+                      package = vuln.get("PkgName")
+
+                      if severity == "CRITICAL" or (
+                          severity == "HIGH" and fixed
+                      ):
+                          blocked += 1
+                          print(f"[BLOCK] {cve} {package} {severity}")
+                      elif severity == "HIGH":
+                          review += 1
+                          print(f"[REVIEW] {cve} {package} {severity}")
+
+          print(f"\nBlocked findings: {blocked}")
+          print(f"Pending risk review: {review}")
+
+          if blocked or review:
+              sys.exit(1)
+
+          print("Security Gate passed")
+          PY
