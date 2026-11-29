@@ -1,1 +1,46 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud Vault</title><link rel="stylesheet" href="/style.css"><body><header>Cloud Vault <small>PRIVATE CLOUD / OPENNEBULA</small></header><main><h1>나의 클라우드 저장소</h1><p>파일을 안전하게 보관하고 관리하세요.</p><section id="auth"><h2>계정 접속</h2><form id="login"><label>아이디<input id="username" required autocomplete="username"></label><label>비밀번호<input id="password" type="password" required autocomplete="current-password"></label><button>로그인</button><button type="button" id="register">회원가입</button></form></section><section id="vault" hidden><div class="bar"><h2 id="welcome"></h2><button id="logout">로그아웃</button></div><form id="upload"><input type="file" id="file" required><button>업로드</button></form><h2>내 파일</h2><div id="files"></div></section><p id="status" role="status"></p></main><script src="/app.js" defer></script></body></html>
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Cloud Vault</title
+  ><link rel="stylesheet" href="/style.css" />
+  <body>
+    <header>Cloud Vault <small>PRIVATE CLOUD / OPENNEBULA</small></header>
+    <main>
+      <h1>나의 클라우드 저장소</h1>
+      <p>파일을 안전하게 보관하고 관리하세요.</p>
+      <section id="auth">
+        <h2>계정 접속</h2>
+        <form id="login">
+          <label
+            >아이디<input
+              id="username"
+              required
+              autocomplete="username" /></label
+          ><label
+            >비밀번호<input
+              id="password"
+              type="password"
+              required
+              autocomplete="current-password" /></label
+          ><button>로그인</button
+          ><button type="button" id="register">회원가입</button>
+        </form>
+      </section>
+      <section id="vault" hidden>
+        <div class="bar">
+          <h2 id="welcome"></h2>
+          <button id="logout">로그아웃</button>
+        </div>
+        <form id="upload">
+          <input type="file" id="file" required /><button>업로드</button>
+        </form>
+        <h2>내 파일</h2>
+        <div id="files"></div>
+      </section>
+      <p id="status" role="status"></p>
+    </main>
+    <script src="/app.js?v=2" defer></script>
+  </body>
+</html>
