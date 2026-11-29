@@ -1,0 +1,92 @@
+{
+  "ids": {
+    "cloudvault-common-v1": 100,
+    "cloudvault-db-v1": 101,
+    "cloudvault-app-v1": 102,
+    "cloudvault-web-v1": 103
+  },
+  "policies": {
+    "cloudvault-common-v1": [
+      {
+        "PROTOCOL": "TCP",
+        "RULE_TYPE": "INBOUND",
+        "IP": "172.16.100.1",
+        "SIZE": "1",
+        "RANGE": "22"
+      },
+      {
+        "PROTOCOL": "ALL",
+        "RULE_TYPE": "OUTBOUND"
+      }
+    ],
+    "cloudvault-db-v1": [
+      {
+        "PROTOCOL": "TCP",
+        "RULE_TYPE": "INBOUND",
+        "IP": "172.16.100.4",
+        "SIZE": "1",
+        "RANGE": "3306"
+      }
+    ],
+    "cloudvault-app-v1": [
+      {
+        "PROTOCOL": "TCP",
+        "RULE_TYPE": "INBOUND",
+        "IP": "172.16.100.5",
+        "SIZE": "1",
+        "RANGE": "8000"
+      }
+    ],
+    "cloudvault-web-v1": [
+      {
+        "PROTOCOL": "TCP",
+        "RULE_TYPE": "INBOUND",
+        "IP": "172.16.100.1",
+        "SIZE": "1",
+        "RANGE": "80"
+      }
+    ]
+  },
+  "vms": [
+    {
+      "vm_id": 1,
+      "name": "db-01",
+      "ip": "172.16.100.3",
+      "nic_id": 0,
+      "security_groups": [
+        100,
+        101
+      ]
+    },
+    {
+      "vm_id": 2,
+      "name": "app-01",
+      "ip": "172.16.100.4",
+      "nic_id": 0,
+      "security_groups": [
+        100,
+        102
+      ]
+    },
+    {
+      "vm_id": 3,
+      "name": "web-01",
+      "ip": "172.16.100.5",
+      "nic_id": 0,
+      "security_groups": [
+        100,
+        103
+      ]
+    }
+  ],
+  "scope": "Role-specific VM ingress rules; outbound remains allowed. Same subnet, not VLAN separation.",
+  "validation": "Role-specific traffic tests passed for the current lab configuration.",
+  "traffic_tests": {
+    "tested_at": "2026-11-29T13:45:31.549532+00:00",
+    "web_app_db_health": "PASS",
+    "app_to_db_3306": "ALLOW",
+    "web_to_app_8000": "ALLOW",
+    "web_to_db_3306": "BLOCK",
+    "db_to_app_8000": "BLOCK"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "source_archive": "cloudvault-share-20261129-232628.zip",
+  "source_archive_sha256": "100057fa4975c066a835926504523a1ec930af28b061e636c3e29ffc723d0cc6",
+  "received_from": "김민석",
+  "files": [
+    {
+      "received_member": "cloudvault-evidence/service-validation.json",
+      "preserved_at": "evidence/service-validation.json",
+      "bytes": 532,
+      "sha256": "5f8308b05450fe78e71951ff7e891230ed42b78104aecdbf074dad8340b3f24f"
+    },
+    {
+      "received_member": "cloudvault-evidence/security-groups.json",
+      "preserved_at": "evidence/security-groups.json",
+      "bytes": 1901,
+      "sha256": "90dea696cf7a21483370cdf462232cad8cd92b05414ce5f843cbf01d5a3b9973"
+    },
+    {
+      "received_member": "cloudvault-evidence/functional-20261129T135425Z-5070.json",
+      "preserved_at": "evidence/functional-20261129T135425Z-5070.json",
+      "bytes": 2919,
+      "sha256": "a422a0fff6156557a3af9789ca5fb92a7e2843e3a0d5426e4823ebe15ee7e1e2"
+    },
+    {
+      "received_member": "cloudvault-evidence/backup-restore-20261129_141508_e45811.json",
+      "preserved_at": "evidence/backup-restore-20261129_141508_e45811.json",
+      "bytes": 959,
+      "sha256": "ddc636fdf8a45294f5b449f5db4dbcc0c731f40bd9273603f283acb5e45dd33c"
+    },
+    {
+      "received_member": "cloudvault-ops/backup_restore.py",
+      "preserved_at": "ops/backup_restore.py",
+      "bytes": 14807,
+      "sha256": "d92fa9c35978d0e30de81ce9c579286f44f88e7e8299a4d6d65cdfd452152a52"
+    }
+  ],
+  "preservation": "Original file bytes preserved. Consolidated summaries are separate derived records."
+}

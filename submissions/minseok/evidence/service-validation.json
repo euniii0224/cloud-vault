@@ -1,0 +1,16 @@
+{
+  "scope": "Private lab functional validation; not production approval.",
+  "app_image_id": "sha256:77e41e20198fb0bad6c043ee0bd53459873b3c2b700ce2fdf3489be4c188112f",
+  "web_image_id": "sha256:a9e766ee8ae31608453c495f0c94c3dca2e3bbfa20b0a8b10ac5a3a0b5be4277",
+  "web_url": "http://172.16.100.5",
+  "web_app_db_health": "PASS",
+  "security_gate": "FAILED (unchanged)",
+  "baseline_scan_findings": {
+    "HIGH": 53,
+    "CRITICAL": 0
+  },
+  "remaining": [
+    "file functional tests",
+    "paired backup and isolated restore"
+  ]
+}

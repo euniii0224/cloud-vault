@@ -1,0 +1,22 @@
+{
+  "run_id": "20261129_141508_e45811",
+  "status": "PASS",
+  "restore_database": "cloudvault_restore_20261129_141508_e45811",
+  "restore_volume": "vault-restore-20261129_141508_e45811",
+  "checks": {
+    "paired_backup": "PASS",
+    "database_restore": "PASS",
+    "files_restore": "PASS",
+    "live_service_after_restart": "PASS"
+  },
+  "phase": "CHECKING_SERVICE_AFTER_RESTART",
+  "app_image_id": "sha256:77e41e20198fb0bad6c043ee0bd53459873b3c2b700ce2fdf3489be4c188112f",
+  "app_pause_seconds": 63.14,
+  "completed_at": "2026-11-29T14:17:47.117026+00:00",
+  "user_count": 3,
+  "file_count": 2,
+  "database_sha256": "7c5336baf27fa77305b8321c7905f591d905039c2c412aed5fe58641f457a32e",
+  "files_archive_sha256": "53df429568371b1c6aefc9a5521560e590ab86777d19ef38cd5b7a97a7049930",
+  "scope": "Paired application data backup and isolated data restore; original service retained.",
+  "physical_location": "Same laptop; not an off-site disaster-recovery test."
+}

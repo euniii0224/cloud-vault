@@ -1,0 +1,70 @@
+{
+  "record_type": "derived_completion_summary",
+  "operator": "김민석",
+  "original_team_role": "A",
+  "actual_scope": "OpenNebula 3-VM deployment, MariaDB integration, role-based ingress, end-to-end application verification, paired backup and isolated restore.",
+  "functional_and_operational_validation": "PASS",
+  "security_gate": "FAILED",
+  "security_findings": {
+    "HIGH": 53,
+    "CRITICAL": 0
+  },
+  "functional_checks_passed": 20,
+  "functional_checks_total": 20,
+  "network_tests": {
+    "tested_at": "2026-11-29T13:45:31.549532+00:00",
+    "web_app_db_health": "PASS",
+    "app_to_db_3306": "ALLOW",
+    "web_to_app_8000": "ALLOW",
+    "web_to_db_3306": "BLOCK",
+    "db_to_app_8000": "BLOCK"
+  },
+  "backup_restore_checks": {
+    "paired_backup": "PASS",
+    "database_restore": "PASS",
+    "files_restore": "PASS",
+    "live_service_after_restart": "PASS"
+  },
+  "backup_test_counts": {
+    "users": 3,
+    "files": 2
+  },
+  "backup_app_pause_seconds": 63.14,
+  "pause_measurement_scope": "App stop through restart and health confirmation; not whole-system recovery time.",
+  "app_image_id": "sha256:77e41e20198fb0bad6c043ee0bd53459873b3c2b700ce2fdf3489be4c188112f",
+  "web_image_id": "sha256:a9e766ee8ae31608453c495f0c94c3dca2e3bbfa20b0a8b10ac5a3a0b5be4277",
+  "original_service_validation_remaining_superseded_by": {
+    "file functional tests": "functional-20261129T135425Z-5070.json",
+    "paired backup and isolated restore": "backup-restore-20261129_141508_e45811.json"
+  },
+  "limitations": [
+    "QEMU software emulation; KVM acceleration not established.",
+    "Single physical laptop; not high availability.",
+    "Same subnet with role-specific ingress rules; not VLAN/subnet separation.",
+    "HTTP access; HTTPS not implemented.",
+    "HIGH53/CRITICAL0 baseline; security gate remains failed with no accepted exceptions.",
+    "Separate data restore and original-service restart checked; restored targets were not connected to a newly started full application.",
+    "C operations automation is not yet proven installed on these VMs."
+  ],
+  "sources": [
+    {
+      "path": "service-validation.json",
+      "sha256": "5f8308b05450fe78e71951ff7e891230ed42b78104aecdbf074dad8340b3f24f"
+    },
+    {
+      "path": "security-groups.json",
+      "sha256": "90dea696cf7a21483370cdf462232cad8cd92b05414ce5f843cbf01d5a3b9973"
+    },
+    {
+      "path": "functional-20261129T135425Z-5070.json",
+      "sha256": "a422a0fff6156557a3af9789ca5fb92a7e2843e3a0d5426e4823ebe15ee7e1e2"
+    },
+    {
+      "path": "backup-restore-20261129_141508_e45811.json",
+      "sha256": "ddc636fdf8a45294f5b449f5db4dbcc0c731f40bd9273603f283acb5e45dd33c"
+    }
+  ],
+  "last_runtime_evidence_at": "2026-11-29T14:17:47.117026+00:00",
+  "created_at": "2026-11-29T14:57:37.437245+00:00",
+  "team_integration_status": "PREPARING; distinct from this completed individual runtime verification."
+}
