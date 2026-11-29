@@ -1,4 +1,3 @@
-
 name: CI and security
 on: [push, pull_request, workflow_dispatch]
 
@@ -61,44 +60,4 @@ jobs:
           retention-days: 30
 
       - name: Security Gate
-        run: |
-          python - <<'PY'
-          import json
-          import sys
-
-          blocked = 0
-          review = 0
-
-          for filename in ["trivy-app.json", "trivy-web.json"]:
-              print(f"\n=== {filename} ===")
-
-              with open(filename, encoding="utf-8") as f:
-                  report = json.load(f)
-
-              if not report.get("Results"):
-                  sys.exit(f"Missing scan results: {filename}")
-
-              for result in report["Results"]:
-                  for vuln in result.get("Vulnerabilities") or []:
-                      severity = vuln.get("Severity")
-                      fixed = vuln.get("FixedVersion") or ""
-                      cve = vuln.get("VulnerabilityID")
-                      package = vuln.get("PkgName")
-
-                      if severity == "CRITICAL" or (
-                          severity == "HIGH" and fixed
-                      ):
-                          blocked += 1
-                          print(f"[BLOCK] {cve} {package} {severity}")
-                      elif severity == "HIGH":
-                          review += 1
-                          print(f"[REVIEW] {cve} {package} {severity}")
-
-          print(f"\nBlocked findings: {blocked}")
-          print(f"Pending risk review: {review}")
-
-          if blocked or review:
-              sys.exit(1)
-
-          print("Security Gate passed")
-          PY
+        run: python security/security_gate.py
